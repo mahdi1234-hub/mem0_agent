@@ -8,6 +8,8 @@ const transporter = nodemailer.createTransport({
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
   },
+  connectionTimeout: 30000,
+  socketTimeout: 30000,
 });
 
 export async function sendOTPEmail(email: string, otp: string) {
